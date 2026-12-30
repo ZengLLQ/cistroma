@@ -205,12 +205,13 @@ def run_global_sensitivity_analysis(
     for _ in range(max(3, n_morris_trajectories)):
         u = rng.uniform(0.05, 0.70, size=d)
         y_cur = eval_output(u)
-        for j in rng.permutation(d):
+        for j_perm in rng.permutation(d):
+            j_idx = int(j_perm)
             u_next = u.copy()
-            u_next[j] = min(1.0, u[j] + delta)
+            u_next[j_idx] = min(1.0, u[j_idx] + delta)
             y_next = eval_output(u_next)
-            ee = (y_next - y_cur) / max(1e-6, u_next[j] - u[j])
-            ee_samples[int(j)].append(float(ee))
+            ee = (y_next - y_cur) / max(1e-6, u_next[j_idx] - u[j_idx])
+            ee_samples[j_idx].append(float(ee))
             u = u_next
             y_cur = y_next
 

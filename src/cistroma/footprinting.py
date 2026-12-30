@@ -228,7 +228,7 @@ def _gaussian_log_emissions(
     diff = obs[:, None, :] - means[None, :, :]
     log_norm = -0.5 * np.sum(np.log(2.0 * np.pi * var), axis=1)
     quad = -0.5 * np.sum((diff ** 2) / var[None, :, :], axis=2)
-    return (log_norm[None, :] + quad).astype(np.float64)
+    return np.asarray(log_norm[None, :] + quad, dtype=np.float64)
 
 
 def _forward_backward_log(

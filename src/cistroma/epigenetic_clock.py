@@ -95,7 +95,7 @@ def deconvolve_cell_types_simplex(
         return 0.5 * float(np.dot(resid, resid))
 
     def gradient(w: FloatArray) -> FloatArray:
-        return (r_mat.T @ (r_mat @ w - y)).astype(np.float64)
+        return np.asarray(r_mat.T @ (r_mat @ w - y), dtype=np.float64)
 
     res = minimize(
         objective,
@@ -265,7 +265,7 @@ def predict_epigenetic_age(model: EpigeneticClockModel, beta_matrix: FloatArray)
     """Predict biological epigenetic age from CpG methylation beta matrix."""
     x = np.asarray(beta_matrix, dtype=np.float64)
     x_std = (x - model.feature_means[None, :]) / model.feature_stds[None, :]
-    return (model.intercept + x_std @ model.coefficients).astype(np.float64)
+    return np.asarray(model.intercept + x_std @ model.coefficients, dtype=np.float64)
 
 
 def simulate_epigenetic_clock_cohort(

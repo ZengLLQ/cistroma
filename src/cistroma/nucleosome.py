@@ -239,13 +239,13 @@ def solve_nucleosome_partition(
     # Forward pass: F[i] = ln Z(0..i) for prefix of length i in [0..length]
     fwd = np.zeros(length + 1, dtype=np.float64)
     for i in range(1, length + 1):
-        val = fwd[i - 1]
+        val = float(fwd[i - 1])
         if i >= footprint:
             s = i - footprint
-            val = _logaddexp_pair(val, fwd[s] + float(log_w_nuc[s]))
+            val = _logaddexp_pair(val, float(fwd[s]) + float(log_w_nuc[s]))
         if i in tf_by_end:
             for s_tf, lw_tf in tf_by_end[i]:
-                val = _logaddexp_pair(val, fwd[s_tf] + lw_tf)
+                val = _logaddexp_pair(val, float(fwd[s_tf]) + lw_tf)
         fwd[i] = val
 
     log_z = float(fwd[length])
@@ -253,13 +253,13 @@ def solve_nucleosome_partition(
     # Backward pass: B[i] = ln Z(i..length) for suffix starting at i in [0..length]
     bwd = np.zeros(length + 1, dtype=np.float64)
     for i in range(length - 1, -1, -1):
-        val = bwd[i + 1]
+        val_b = float(bwd[i + 1])
         if i + footprint <= length:
-            val = _logaddexp_pair(val, float(log_w_nuc[i]) + bwd[i + footprint])
+            val_b = _logaddexp_pair(val_b, float(log_w_nuc[i]) + float(bwd[i + footprint]))
         if i in tf_by_start:
             for e_tf, lw_tf in tf_by_start[i]:
-                val = _logaddexp_pair(val, lw_tf + bwd[e_tf])
-        bwd[i] = val
+                val_b = _logaddexp_pair(val_b, lw_tf + float(bwd[e_tf]))
+        bwd[i] = val_b
 
     # Exact start probabilities: P_start(s) = exp(F[s] + log_w_nuc[s] + B[s + footprint] - log_z)
     log_p_start = fwd[:n_starts] + log_w_nuc + bwd[footprint : length + 1] - log_z

@@ -233,7 +233,7 @@ def _moving_mean(arr: FloatArray, window: int) -> FloatArray:
     half_r = w - half_l
     padded = np.pad(arr, (half_l, half_r), mode="edge")
     cs = np.concatenate(([0.0], np.cumsum(padded)))
-    return ((cs[w : w + n] - cs[:n]) / float(w)).astype(np.float64)
+    return np.asarray((cs[w : w + n] - cs[:n]) / float(w), dtype=np.float64)
 
 
 def call_atac_peaks(
