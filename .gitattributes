@@ -1,0 +1,10 @@
+# Ensure GitHub Linguist classifies the repository strictly as Python
+*.py linguist-language=Python
+tests/fixtures/* linguist-detectable=false
+*.bed linguist-detectable=false
+*.bedGraph linguist-detectable=false
+*.fa linguist-detectable=false
+*.fasta linguist-detectable=false
+*.json linguist-detectable=false
+*.csv linguist-detectable=false
+*.md linguist-documentation

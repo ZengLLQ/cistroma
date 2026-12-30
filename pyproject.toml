@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cistroma"
+version = "0.1.0"
+description = "Cis-regulatory epigenomics, chromatin-aware CRISPRi and CRISPRa guide scoring, nucleosome footprinting, DNA methylation dynamics, and enhancer-promoter circuit simulator."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "ZengLLQ"}
+]
+keywords = [
+    "epigenomics",
+    "crispr-interference",
+    "chromatin-accessibility",
+    "atac-seq",
+    "dna-methylation",
+    "gene-regulation",
+    "transcription-factors",
+    "nucleosome-positioning",
+    "computational-biology",
+    "bioinformatics",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "flake8>=6.1",
+    "mypy>=1.6",
+]
+
+[project.scripts]
+cistroma = "cistroma.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+pythonpath = ["src"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+files = ["src"]
